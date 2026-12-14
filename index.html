@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Would You Still Choose to Eat? · Shiru Sun</title>
+<meta name="description" content="A digital essay by Shiru Sun on whether a nutrition pill could ever replace real food.">
+<meta property="og:title" content="Would You Still Choose to Eat?">
+<meta property="og:description" content="A digital essay by Shiru Sun on whether a nutrition pill could ever replace real food.">
+<meta property="og:image" content="images/01.jpg">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root {
+    --bg: #fbf6ee;
+    --bg2: #f3eadb;
+    --fg: #2b2118;
+    --muted: #85766a;
+    --accent: #c0502a;
+    --line: #e4d8c6;
+    --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Songti SC", "SimSun", serif;
+    --body: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "SimSun", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17120e;
+      --bg2: #201913;
+      --fg: #efe6d9;
+      --muted: #a2927f;
+      --accent: #ec8a5e;
+      --line: #342a20;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: var(--body); font-size: 19px; line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  /* progress + nav */
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 100; }
+  .dots {
+    position: fixed; right: 18px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 12px; z-index: 90;
+    mix-blend-mode: normal;
+  }
+  .dots a {
+    position: relative; display: block; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--bg); border: 1.5px solid var(--accent); opacity: .75;
+    transition: transform .25s, background .25s, opacity .25s;
+  }
+  .dots a.on { background: var(--accent); transform: scale(1.35); opacity: 1; }
+  .dots a span {
+    position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+    white-space: nowrap; font: 12px/1 var(--sans); letter-spacing: .04em;
+    background: var(--fg); color: var(--bg); padding: 6px 9px; border-radius: 6px;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .dots a:hover span, .dots a:focus-visible span { opacity: 1; }
+  @media (max-width: 860px) { .dots { display: none; } }
+
+  /* layout: sticky photo + scrolling text */
+  .chap, .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+  .media { position: sticky; top: 0; height: 100vh; overflow: hidden; align-self: start; background: var(--bg2); }
+  .media img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transform: scale(1.08); transition: transform 1.6s cubic-bezier(.2,.7,.2,1);
+  }
+  .media.in img, html:not(.js) .media img { transform: scale(1); }
+  .flip .media { order: 2; }
+  .copy {
+    padding: 16vh clamp(28px, 6vw, 96px); display: flex; flex-direction: column; justify-content: center;
+    max-width: 760px; margin: 0 auto; width: 100%;
+  }
+  .num {
+    font: 600 13px/1 var(--sans); letter-spacing: .28em; color: var(--accent);
+    display: block; margin-bottom: 18px;
+  }
+  h2 {
+    font-family: var(--display); font-weight: 700; line-height: 1.15;
+    font-size: clamp(34px, 4.2vw, 58px); margin: 0 0 32px; letter-spacing: -.01em;
+  }
+  p { margin: 0 0 1.35em; }
+  .lede { font-style: italic; color: var(--accent); }
+  .more { font: 14px/1.6 var(--sans); color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 8px; }
+
+  /* hero */
+  .hero { background: var(--bg2); }
+  .hero .copy { padding-top: 12vh; padding-bottom: 12vh; }
+  .hero .kicker { font: 600 13px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--accent); margin-bottom: 26px; }
+  .hero h1 {
+    font-family: var(--display); font-size: clamp(44px, 6.4vw, 92px); line-height: 1.04;
+    letter-spacing: -.02em; margin: 0 0 28px; font-weight: 700;
+  }
+  .hero .by { font: 16px/1.6 var(--sans); color: var(--muted); }
+  .hero .by b { color: var(--fg); font-weight: 600; }
+  .hint { margin-top: 56px; font: 12px/1 var(--sans); letter-spacing: .2em; color: var(--muted); text-transform: uppercase; animation: bob 2.2s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(8px); } }
+
+  /* reveal */
+  .js .rv { opacity: 0; transform: translateY(22px); transition: opacity .9s ease, transform .9s ease; }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  /* back matter */
+  .back { background: var(--bg2); padding: 110px 24px 90px; }
+  .back .wrap { max-width: 760px; margin: 0 auto; }
+  .back h2 { font-size: clamp(30px, 3.4vw, 44px); }
+  .cites { list-style: none; padding: 0; margin: 0 0 70px; font-size: 16px; line-height: 1.7; }
+  .cites li { padding: 14px 0 14px 28px; text-indent: -28px; border-bottom: 1px solid var(--line); word-break: break-word; }
+  .ai { font-size: 16px; color: var(--muted); }
+  footer { text-align: center; font: 13px/1.6 var(--sans); color: var(--muted); padding: 34px 24px 50px; background: var(--bg2); }
+
+  /* mobile: photo on top, text below */
+  @media (max-width: 860px) {
+    body { font-size: 18px; }
+    .chap, .hero { display: block; min-height: 0; }
+    .media { position: relative; height: 62vh; min-height: 320px; }
+    .copy { padding: 44px 24px 72px; }
+    .hero .copy { padding-bottom: 56px; }
+    .hint { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .media img { transform: none; transition: none; }
+    .js .rv { opacity: 1; transform: none; transition: none; }
+    .hint { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav class="dots" id="dots" aria-label="Sections">
+  <a href="#top"><span>Start</span></a>
+  <a href="#intro"><span>Introduction</span></a>
+  <a href="#enjoy"><span>Enjoyment</span></a>
+  <a href="#memory"><span>Memory</span></a>
+  <a href="#social"><span>Social</span></a>
+  <a href="#culture"><span>Culture</span></a>
+  <a href="#health"><span>Health</span></a>
+  <a href="#pills"><span>Pills</span></a>
+  <a href="#conclusion"><span>Conclusion</span></a>
+  <a href="#cited"><span>Works Cited</span></a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="copy">
+    <div class="kicker rv">A digital essay</div>
+    <h1 class="rv">Would You Still Choose to Eat?</h1>
+    <div class="by rv">By <b>Shiru Sun</b></div>
+    <div class="hint rv">Scroll ↓</div>
+  </div>
+  <figure class="media" style="margin:0"><img src="images/01.jpg" alt="A table spread with a pot of radish soup, fresh fruit and small snacks"></figure>
+</header>
+
+<main>
+
+<section class="chap flip" id="intro">
+  <figure class="media" style="margin:0"><img loading="lazy" src="images/02.jpg" alt="A table with eggs, congee, chicken, greens and a tub of protein powder"></figure>
+  <div class="copy">
+    <span class="num rv">01</span>
+    <h2 class="rv">Introduction</h2>
+    <p class="rv">Sometimes I take supplements such as fish oil. People also use protein powder to get extra protein without preparing a meal. These products cannot provide all the nutrients our bodies need, but they made me curious about whether a single pill could replace food in the future. Imagine that in the future, scientists invent a pill that can provide all the nutrients our bodies need. People would no longer have to spend time cooking, eating, or thinking about what to eat. This would be very convenient for those who are busy with work or studies. So, would people really choose to take this pill? If humans no longer eat real food, what would be lost? After reading several related research articles, my theory is that even if pills can provide all the nutrients we need, people will still choose to eat. This is because food is not only about nutrition, but also relates to happiness, memories, family, culture, interpersonal relationships, and health.</p>
+  </div>
+</section>
+
+<section class="chap" id="enjoy">
+  <figure class="media" style="margin:0"><img loading="lazy" src="images/03.jpg" alt="A hand holding an ice cream cone with two scoops"></figure>
+  <div class="copy">
+    <span class="num rv">02</span>
+    <h2 class="rv">Eating Is a Way to Enjoy Life</h2>
+    <p class="rv">Eating is a way for people to enjoy life. Many people, even if they are not hungry, will eat their favorite food to make themselves happy. For example, people might eat ice cream after dinner because they like its taste, or because their current emotions prompt them to eat. According to <a href="https://pubmed.ncbi.nlm.nih.gov/25815982/" target="_blank" rel="noopener">Charles Spence's research</a>, our eating experience is influenced by multiple senses, including taste, smell, vision, and hearing. When we eat, we can enjoy the smell, taste, and appearance of the food. However, if we only take pills, we will lose these irreplaceable experiences. Although pills can save time, they cannot bring the kind of happiness that real food brings.</p>
+  </div>
+</section>
+
+<section class="chap flip" id="memory">
+  <figure class="media" style="margin:0"><img loading="lazy" src="images/04.jpg" alt="A plate of scallion oil noodles"></figure>
+  <div class="copy">
+    <span class="num rv">03</span>
+    <h2 class="rv">Food Holds Our Memories</h2>
+    <p class="rv">Food is closely related to our memories and emotions. <a href="https://pubmed.ncbi.nlm.nih.gov/36331076/" target="_blank" rel="noopener">Chelsea A. Reid and other researchers</a> conducted three studies and found that food can bring back memories and evoke positive feelings. I have similar experiences. As a Chinese international student, sometimes I miss the meals my mother made for me, especially her scallion oil noodles. This simple dish reminds me of my family and my life in China. When I make this dish in the United States, I feel closer to my hometown. I think that even if a pill can provide the same nutrients as these noodles, it cannot give me the same feeling.</p>
+  </div>
+</section>
+
+<section class="chap" id="social">
+  <figure class="media" style="margin:0"><img loading="lazy" src="images/05.jpg" alt="Hands making dumplings around a table beside a red lantern"></figure>
+  <div class="copy">
+    <span class="num rv">04</span>
+    <h2 class="rv">Eating Is Social</h2>
+    <p class="rv">Food is also an important part of people's social lives. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6979515/" target="_blank" rel="noopener">R. I. M. Dunbar</a> conducted a survey of 2,000 adults in the UK and found that people who ate with others more often tended to be happier and had stronger social connections. In daily life, we often invite friends to restaurants for meals or have dinner with family. Sometimes, it's not just about what food to eat. It's just about spending time with others. However, eating together does not always bring positive experiences for everyone. This made me wonder if some people would choose to take pills because they don't like cooking or having meals with others.</p>
+  </div>
+</section>
+
+<section class="chap flip" id="culture">
+  <figure class="media" style="margin:0"><img loading="lazy" src="images/06.jpg" alt="A plate of freshly boiled dumplings being served with a ladle"></figure>
+  <div class="copy">
+    <span class="num rv">05</span>
+    <h2 class="rv">Culture and Tradition</h2>
+    <p class="rv">Another important reason why people continue to eat is culture and tradition. Different countries have different eating habits and foods. In China, people often eat dumplings during the Spring Festival and mooncakes during the Mid-Autumn Festival. These two foods carry special cultural meanings and help pass down traditions. Parents also teach their children how to make traditional dishes. If people stop cooking and eating real food, some traditional customs may gradually disappear, and pills cannot replace these traditions. I think that food is an important way for people to understand their own culture and other cultures.</p>
+    <p class="more rv">Further reading: <a href="https://www.france.fr/en/article/gastronomic-meal-french/" target="_blank" rel="noopener">The gastronomic meal of the French (France.fr)</a></p>
+  </div>
+</section>
+
+<section class="chap" id="health">
+  <figure class="media" style="margin:0"><img loading="lazy" src="images/07.jpg" alt="Pan-fried dumplings with sesame and scallions beside a breakfast spread"></figure>
+  <div class="copy">
+    <span class="num rv">06</span>
+    <h2 class="rv">Food and Health</h2>
+    <p class="rv"><a href="https://www.research.unipd.it/retrieve/e618f016-07b5-426d-8b04-7e762c727a67/1-s2.0-S027153172400040X-main.pdf" target="_blank" rel="noopener">Bernardi and Visioli</a> pointed out that cooking and eating together with others may help enhance people's sense of well-being. This indicates that healthy eating is not only about obtaining sufficient nutrients. Even if future pills can meet all our nutritional needs, I am also considering whether they can still bring the psychological and social benefits that eating brings.</p>
+  </div>
+</section>
+
+<section class="chap flip" id="pills">
+  <figure class="media" style="margin:0"><img loading="lazy" src="images/08.jpg" alt="A tub full of golden fish oil capsules"></figure>
+  <div class="copy">
+    <span class="num rv">07</span>
+    <h2 class="rv">When Pills Make Sense, and Where They Stop</h2>
+    <p class="rv">At the same time, some people already depend on "pills" in real life because of their situations. Time pressure is one reason, since having too little time is connected to less cooking at home, more fast food, and fewer family meals (<a href="https://pubmed.ncbi.nlm.nih.gov/16698116/" target="_blank" rel="noopener">Jabs and Devine</a>). For busy students and workers, a quick nutritional option can feel necessary, not just convenient. Other people use supplements to fill a specific gap. Fish oil supplements are a reasonable choice for people who do not eat oily fish (<a href="https://heart.org/en/news/2023/06/30/are-you-getting-enough-omega-3-fatty-acids" target="_blank" rel="noopener">American Heart Association</a>). Protein powder can also help people who are training and cannot get enough protein from meals, but eating more than about 1.6 grams of protein per kilogram of body weight each day did not give extra muscle gains (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/" target="_blank" rel="noopener">Morton et al.</a>). I can also imagine a simple example from my own life: if I am on a long train ride and cannot bring food, a nutrition pill would be better than going hungry.</p>
+    <p class="rv">Still, these examples show that supplements work best as a "backup," not as a replacement. Supplements may help when someone lacks a nutrient, but food is still the safer middle ground (<a href="https://pubmed.ncbi.nlm.nih.gov/19279083/" target="_blank" rel="noopener">Jacobs et al.</a>). For some health conditions, the evidence for eating seafood is stronger than for taking supplements, partly because seafood contains other nutrients (<a href="https://www.nccih.nih.gov/health/Omega3-supplements-what-you-need-to-know" target="_blank" rel="noopener">National Center for Complementary and Integrative Health</a>). In other words, a pill can solve a problem, but it does not give us everything that a meal gives us. This supports my theory: even if pills become more advanced, people may use them in certain situations while still choosing real food when they can.</p>
+  </div>
+</section>
+
+<section class="chap" id="conclusion">
+  <figure class="media" style="margin:0"><img loading="lazy" src="images/09.jpg" alt="A kitchen counter with a berry parfait, sliced pink fruit and an iced drink"></figure>
+  <div class="copy">
+    <span class="num rv">08</span>
+    <h2 class="rv">Conclusion</h2>
+    <p class="rv">In conclusion, I think nutritional pills may change people's eating habits, but they cannot completely replace real food. I think these pills should be an option for people in certain situations rather than a replacement for every meal. Food can provide many things that nutrients cannot: it brings happiness, reminds us of family members, helps us build relationships, and allows us to continue cultural traditions. Although my research sources do not directly study nutritional pills, they help me understand why people may still choose to eat real food. <span class="lede">The question may not be whether pills can replace food, but whether people would choose convenience over the experience of eating.</span></p>
+  </div>
+</section>
+
+</main>
+
+<section class="back" id="cited">
+  <div class="wrap">
+    <h2 class="rv">Works Cited</h2>
+    <ul class="cites rv">
+      <li>American Heart Association. "Are You Getting Enough Omega-3 Fatty Acids?" <i>American Heart Association News</i>, 30 June 2023, <a href="https://heart.org/en/news/2023/06/30/are-you-getting-enough-omega-3-fatty-acids" target="_blank" rel="noopener">heart.org/en/news/2023/06/30/are-you-getting-enough-omega-3-fatty-acids</a>. Accessed 9 Dec. 2026.</li>
+      <li>Bernardi, Elisabetta, and Francesco Visioli. "Fostering Wellbeing and Healthy Lifestyles through Conviviality and Commensality: Underappreciated Benefits of the Mediterranean Diet." <i>Nutrition Research</i>, vol. 126, 2024, pp. 46–57. <a href="https://www.research.unipd.it/retrieve/e618f016-07b5-426d-8b04-7e762c727a67/1-s2.0-S027153172400040X-main.pdf" target="_blank" rel="noopener">research.unipd.it (PDF)</a>.</li>
+      <li>Dunbar, R. I. M. "Breaking Bread: The Functions of Social Eating." <i>Adaptive Human Behavior and Physiology</i>, vol. 3, no. 3, 2017, pp. 198–211. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6979515/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC6979515</a>.</li>
+      <li>Jabs, Jennifer, and Carol M. Devine. "Time Scarcity and Food Choices: An Overview." <i>Appetite</i>, vol. 47, no. 2, 2006, pp. 196–204. <a href="https://pubmed.ncbi.nlm.nih.gov/16698116/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/16698116</a>.</li>
+      <li>Jacobs, David R., Jr., et al. "Food Synergy: An Operational Concept for Understanding Nutrition." <i>The American Journal of Clinical Nutrition</i>, vol. 89, no. 5, 2009, pp. 1543S–1548S. <a href="https://pubmed.ncbi.nlm.nih.gov/19279083/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/19279083</a>.</li>
+      <li>Morton, Robert W., et al. "A Systematic Review, Meta-Analysis and Meta-Regression of the Effect of Protein Supplementation on Resistance Training-Induced Gains in Muscle Mass and Strength in Healthy Adults." <i>British Journal of Sports Medicine</i>, vol. 52, no. 6, 2018, pp. 376–384. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC5867436</a>.</li>
+      <li>National Center for Complementary and Integrative Health. "Omega-3 Supplements: What You Need to Know." <i>NCCIH</i>, National Institutes of Health, <a href="https://www.nccih.nih.gov/health/Omega3-supplements-what-you-need-to-know" target="_blank" rel="noopener">nccih.nih.gov/health/Omega3-supplements-what-you-need-to-know</a>. Accessed 9 Dec. 2026.</li>
+      <li>Reid, Chelsea A., et al. "Food-Evoked Nostalgia." <i>Cognition and Emotion</i>, vol. 37, no. 1, 2023, pp. 34–48. <a href="https://pubmed.ncbi.nlm.nih.gov/36331076/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/36331076</a>.</li>
+      <li>Spence, Charles. "Multisensory Flavor Perception." <i>Cell</i>, vol. 161, no. 1, 2015, pp. 24–35. <a href="https://pubmed.ncbi.nlm.nih.gov/25815982/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/25815982</a>.</li>
+    </ul>
+
+    <h2 class="rv">AI Transparency Statement</h2>
+    <p class="ai rv">I used ChatGPT to help find research articles, check my research materials. My prompts included "pills eating" and "These are all my references. Please check if they meet the requirements." I also used ChatGPT to help revise my draft based on my own ideas and requested changes.</p>
+  </div>
+</section>
+<footer>© 2026 Shiru Sun</footer>
+
+<script>
+(function () {
+  var bar = document.getElementById('progress');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // reveal text + photo zoom-in
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.rv, .media').forEach(function (el) { io.observe(el); });
+
+  // active dot
+  var ids = ['top','intro','enjoy','memory','social','culture','health','pills','conclusion','cited'];
+  var links = Array.prototype.slice.call(document.querySelectorAll('#dots a'));
+  var so = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ids.forEach(function (id) { var el = document.getElementById(id); if (el) so.observe(el); });
+})();
+</script>
+</body>
+</html>

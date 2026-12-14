@@ -41,7 +41,6 @@
   .dots {
     position: fixed; right: 18px; top: 50%; transform: translateY(-50%);
     display: flex; flex-direction: column; gap: 12px; z-index: 90;
-    mix-blend-mode: normal;
   }
   .dots a {
     position: relative; display: block; width: 10px; height: 10px; border-radius: 50%;
@@ -66,10 +65,18 @@
     transform: scale(1.08); transition: transform 1.6s cubic-bezier(.2,.7,.2,1);
   }
   .media.in img, html:not(.js) .media img { transform: scale(1); }
-  .media.multi img { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease, transform 1.6s cubic-bezier(.2,.7,.2,1); }
-  .media.multi img.on { opacity: 1; }
-  html:not(.js) .media.multi img:first-child { opacity: 1; }
   .flip .media { order: 2; }
+
+  /* image source, shown in parentheses at the bottom of the photo */
+  .src {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    padding: 34px 18px 12px; margin: 0;
+    font: 11px/1.5 var(--sans); letter-spacing: .01em; color: #fff;
+    background: linear-gradient(transparent, rgba(40, 8, 6, .72));
+    word-break: break-all;
+  }
+  .src a { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
+
   .copy {
     padding: 16vh clamp(28px, 6vw, 96px); display: flex; flex-direction: column; justify-content: center;
     max-width: 760px; margin: 0 auto; width: 100%;
@@ -88,7 +95,6 @@
   }
   p { margin: 0 0 1.35em; }
   .lede { font-style: italic; color: var(--accent); }
-  .more { font: 14px/1.6 var(--sans); color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 8px; }
 
   /* hero */
   .hero { background: var(--bg2); }
@@ -121,8 +127,6 @@
     body { font-size: 18px; }
     .chap, .hero { display: block; min-height: 0; }
     .media { position: relative; height: 62vh; min-height: 320px; }
-    .media.multi { height: 34vh; min-height: 200px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
-    .media.multi img { position: static; opacity: 1; }
     .copy { padding: 44px 24px 72px; }
     .hero .copy { padding-bottom: 56px; }
     .hint { display: none; }
@@ -144,6 +148,8 @@
   <a href="#enjoy"><span>Enjoyment</span></a>
   <a href="#memory"><span>Memory</span></a>
   <a href="#social"><span>Social</span></a>
+  <a href="#culture"><span>Culture</span></a>
+  <a href="#health"><span>Health</span></a>
   <a href="#pills"><span>Pills</span></a>
   <a href="#conclusion"><span>Conclusion</span></a>
   <a href="#cited"><span>Works Cited</span></a>
@@ -156,13 +162,19 @@
     <div class="by rv">By <b>Shiru Sun</b></div>
     <div class="hint rv">Scroll ↓</div>
   </div>
-  <figure class="media" style="margin:0"><img src="images/01.jpg" alt="A table spread with a pot of radish soup, fresh fruit and small snacks"></figure>
+  <figure class="media" style="margin:0">
+    <img src="images/01.jpg" alt="A woman in pajamas holding a pill in her palm beside a bread roll, a glass and a cup on a wooden table">
+    <figcaption class="src">(<a href="https://www.mountelizabeth.com.sg/zh/health-plus/article/why-medicines-before-after-food" target="_blank" rel="noopener">https://www.mountelizabeth.com.sg/zh/health-plus/article/why-medicines-before-after-food</a>)</figcaption>
+  </figure>
 </header>
 
 <main>
 
-<section class="chap flip" id="intro">
-  <figure class="media" style="margin:0"><img loading="lazy" src="images/02.jpg" alt="A table with eggs, congee, chicken, greens and a tub of protein powder"></figure>
+<section class="chap" id="intro">
+  <figure class="media" style="margin:0">
+    <img loading="lazy" src="images/02.jpg" alt="A hand pouring protein powder into a bowl, with two tubs of protein powder, eggs, salmon, broccoli and almonds behind it">
+    <figcaption class="src">(<a href="https://www.consumer.org.hk/sc/article/594-protein-powder/594-protein-powder-nutrition-meal" target="_blank" rel="noopener">https://www.consumer.org.hk/sc/article/594-protein-powder/594-protein-powder-nutrition-meal</a>)</figcaption>
+  </figure>
   <div class="copy">
     <span class="num rv">01</span>
     <h2 class="rv"><span class="hl">Introduction</span></h2>
@@ -170,8 +182,8 @@
   </div>
 </section>
 
-<section class="chap" id="enjoy">
-  <figure class="media" style="margin:0"><img loading="lazy" src="images/03.jpg" alt="A hand holding an ice cream cone with two scoops"></figure>
+<section class="chap flip" id="enjoy">
+  <figure class="media" style="margin:0"><img loading="lazy" src="images/03.jpg" alt="A hand holding an ice cream cone with two scoops in a living room"></figure>
   <div class="copy">
     <span class="num rv">02</span>
     <h2 class="rv"><span class="hl">Eating Is a Way to Enjoy Life</span></h2>
@@ -179,7 +191,7 @@
   </div>
 </section>
 
-<section class="chap flip" id="memory">
+<section class="chap" id="memory">
   <figure class="media" style="margin:0"><img loading="lazy" src="images/04.jpg" alt="A plate of scallion oil noodles"></figure>
   <div class="copy">
     <span class="num rv">03</span>
@@ -188,33 +200,58 @@
   </div>
 </section>
 
-<section class="chap" id="social">
-  <figure class="media multi" style="margin:0">
-    <img class="on" loading="lazy" src="images/05.jpg" alt="Hands making dumplings around a table beside a red lantern">
-    <img loading="lazy" src="images/06.jpg" alt="A plate of freshly boiled dumplings being served with a ladle">
-    <img loading="lazy" src="images/07.jpg" alt="Pan-fried dumplings with sesame and scallions beside a breakfast spread">
+<section class="chap flip" id="social">
+  <figure class="media" style="margin:0">
+    <img loading="lazy" src="images/05.jpg" alt="A family of four standing together in a kitchen, one holding a bowl of food toward the camera">
+    <figcaption class="src">(<a href="https://foodchannels-catering.com/blogs/cny-catering-1/cny-family-reunion-dinner" target="_blank" rel="noopener">https://foodchannels-catering.com/blogs/cny-catering-1/cny-family-reunion-dinner</a>)</figcaption>
   </figure>
   <div class="copy">
     <span class="num rv">04</span>
     <h2 class="rv"><span class="hl">Eating Is Social</span></h2>
-    <p class="rv">Food is also an important part of people's social lives. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6979515/" target="_blank" rel="noopener">R. I. M. Dunbar</a> conducted a survey of 2,000 adults in the UK and found that people who ate with others more often tended to be happier and had stronger social connections. In daily life, we often invite friends to restaurants for meals or have dinner with family. Sometimes, it's not just about what food to eat. It's just about spending time with others. However, eating together does not always bring positive experiences for everyone. This made me wonder if some people would choose to take pills because they don't like cooking or having meals with others. Another important reason why people continue to eat is culture and tradition. Different countries have different eating habits and foods. In China, people often eat dumplings during the Spring Festival and mooncakes during the Mid-Autumn Festival. These two foods carry special cultural meanings and help pass down traditions. Parents also teach their children how to make traditional dishes. If people stop cooking and eating real food, some traditional customs may gradually disappear, and pills cannot replace these traditions. I think that food is an important way for people to understand their own culture and other cultures. Food is also connected to our health. <a href="https://www.research.unipd.it/retrieve/e618f016-07b5-426d-8b04-7e762c727a67/1-s2.0-S027153172400040X-main.pdf" target="_blank" rel="noopener">Bernardi and Visioli</a> pointed out that cooking and eating together with others may help enhance people's sense of well-being. This indicates that healthy eating is not only about obtaining sufficient nutrients. Even if future pills can meet all our nutritional needs, I am also considering whether they can still bring the psychological and social benefits that eating brings.</p>
-    <p class="more rv">Further reading: <a href="https://www.france.fr/en/article/gastronomic-meal-french/" target="_blank" rel="noopener">The gastronomic meal of the French (France.fr)</a></p>
+    <p class="rv">Food is also an important part of people's social lives. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6979515/" target="_blank" rel="noopener">R. I. M. Dunbar</a> conducted a survey of 2,000 adults in the UK and found that people who ate with others more often tended to be happier and had stronger social connections. In daily life, we often invite friends to restaurants for meals or have dinner with family. Sometimes, it's not just about what food to eat. It's just about spending time with others. However, eating together does not always bring positive experiences for everyone. This made me wonder if some people would choose to take pills because they don't like cooking or having meals with others.</p>
   </div>
 </section>
 
-<section class="chap flip" id="pills">
-  <figure class="media" style="margin:0"><img loading="lazy" src="images/08.jpg" alt="A tub full of golden fish oil capsules"></figure>
+<section class="chap" id="culture">
+  <figure class="media" style="margin:0">
+    <img loading="lazy" src="images/06.jpg" alt="Steamed buns in a bamboo steamer and a plate of boiled dumplings with dipping sauce">
+    <figcaption class="src">(<a href="https://www.myguidetrip.com/zh/travel-guide/chinese-dumplings-regional-guide/" target="_blank" rel="noopener">https://www.myguidetrip.com/zh/travel-guide/chinese-dumplings-regional-guide/</a>)</figcaption>
+  </figure>
   <div class="copy">
     <span class="num rv">05</span>
+    <h2 class="rv"><span class="hl">Culture and Tradition</span></h2>
+    <p class="rv">Another important reason why people continue to eat is culture and tradition. Different countries have different eating habits and foods. In China, people often eat dumplings during the Spring Festival and mooncakes during the Mid-Autumn Festival. These two foods carry special cultural meanings and help pass down traditions. Parents also teach their children how to make traditional dishes. If people stop cooking and eating real food, some traditional customs may gradually disappear, and pills cannot replace these traditions. I think that food is an important way for people to understand their own culture and other cultures.</p>
+  </div>
+</section>
+
+<section class="chap flip" id="health">
+  <figure class="media" style="margin:0">
+    <img loading="lazy" src="images/07.jpg" alt="Colorful fresh vegetables, fruit, grains and spices laid out together, including carrots, grapefruit, broccoli and oats">
+    <figcaption class="src">(<a href="https://askthescientists.com/zh-hant/diet-vs-lifestyle/" target="_blank" rel="noopener">https://askthescientists.com/zh-hant/diet-vs-lifestyle/</a>)</figcaption>
+  </figure>
+  <div class="copy">
+    <span class="num rv">06</span>
+    <h2 class="rv"><span class="hl">Food and Health</span></h2>
+    <p class="rv">Food is also connected to our health. <a href="https://www.research.unipd.it/retrieve/e618f016-07b5-426d-8b04-7e762c727a67/1-s2.0-S027153172400040X-main.pdf" target="_blank" rel="noopener">Bernardi and Visioli</a> pointed out that cooking and eating together with others may help enhance people's sense of well-being. This indicates that healthy eating is not only about obtaining sufficient nutrients. Even if future pills can meet all our nutritional needs, I am also considering whether they can still bring the psychological and social benefits that eating brings.</p>
+  </div>
+</section>
+
+<section class="chap" id="pills">
+  <figure class="media" style="margin:0">
+    <img loading="lazy" src="images/08.jpg" alt="Golden fish oil capsules in and around a wooden spoon">
+    <figcaption class="src">(<a href="https://whatsupusana.com/2017/02/how-to-choose-fish-oil-chinese/" target="_blank" rel="noopener">https://whatsupusana.com/2017/02/how-to-choose-fish-oil-chinese/</a>)</figcaption>
+  </figure>
+  <div class="copy">
+    <span class="num rv">07</span>
     <h2 class="rv"><span class="hl">When Pills Make Sense, and Where They Stop</span></h2>
     <p class="rv">At the same time, some people already depend on "pills" in real life because of their situations. Time pressure is one reason, since having too little time is connected to less cooking at home, more fast food, and fewer family meals (<a href="https://pubmed.ncbi.nlm.nih.gov/16698116/" target="_blank" rel="noopener">Jabs and Devine</a>). For busy students and workers, a quick nutritional option can feel necessary, not just convenient. Other people use supplements to fill a specific gap. Fish oil supplements are a reasonable choice for people who do not eat oily fish (<a href="https://heart.org/en/news/2023/06/30/are-you-getting-enough-omega-3-fatty-acids" target="_blank" rel="noopener">American Heart Association</a>). Protein powder can also help people who are training and cannot get enough protein from meals, but eating more than about 1.6 grams of protein per kilogram of body weight each day did not give extra muscle gains (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/" target="_blank" rel="noopener">Morton et al.</a>). I can also imagine a simple example from my own life: if I am on a long train ride and cannot bring food, a nutrition pill would be better than going hungry. These examples show that supplements are best used to support a healthy diet. Supplements may help when someone lacks a nutrient, but food is still the safer middle ground (<a href="https://pubmed.ncbi.nlm.nih.gov/19279083/" target="_blank" rel="noopener">Jacobs et al.</a>). For some health conditions, the evidence for eating seafood is stronger than for taking supplements, partly because seafood contains other nutrients (<a href="https://www.nccih.nih.gov/health/Omega3-supplements-what-you-need-to-know" target="_blank" rel="noopener">National Center for Complementary and Integrative Health</a>). In other words, a pill can solve a problem, but it does not give us everything that a meal gives us. This supports my theory: even if pills become more effective, people may use them in some situations while still choosing real food when they can.</p>
   </div>
 </section>
 
-<section class="chap" id="conclusion">
-  <figure class="media" style="margin:0"><img loading="lazy" src="images/09.jpg" alt="A kitchen counter with a berry parfait, sliced pink fruit and an iced drink"></figure>
+<section class="chap flip" id="conclusion">
+  <figure class="media" style="margin:0"><img loading="lazy" src="images/09.jpg" alt="A small white pot of oatmeal with a mint leaf, beside a jar of honey and a wooden spoon"></figure>
   <div class="copy">
-    <span class="num rv">06</span>
+    <span class="num rv">08</span>
     <h2 class="rv"><span class="hl">Conclusion</span></h2>
     <p class="rv">In conclusion, I think nutritional pills may change people's eating habits, but they cannot completely replace real food. I think these pills should be an option for people in certain situations rather than a replacement for every meal. Food can provide many things that nutrients cannot: it brings happiness, reminds us of family members, helps us build relationships, and allows us to continue cultural traditions. Although my research sources do not directly study nutritional pills, they help me understand why people may still choose to eat real food. <span class="lede">The question may not be whether pills can replace food, but whether people would choose convenience over the experience of eating.</span></p>
   </div>
@@ -258,22 +295,8 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('.rv, .media').forEach(function (el) { io.observe(el); });
 
-  // crossfade photos inside a multi-photo section as you read down it
-  var multis = Array.prototype.slice.call(document.querySelectorAll('.media.multi'));
-  function fade() {
-    multis.forEach(function (m) {
-      var sec = m.parentElement, imgs = m.querySelectorAll('img');
-      var r = sec.getBoundingClientRect(), vh = innerHeight;
-      var span = Math.max(1, r.height - vh);
-      var p = Math.min(0.999, Math.max(0, -r.top / span));
-      var k = Math.floor(p * imgs.length);
-      imgs.forEach(function (im, i) { im.classList.toggle('on', i === k); });
-    });
-  }
-  addEventListener('scroll', fade, { passive: true }); addEventListener('resize', fade); fade();
-
   // active dot
-  var ids = ['top','intro','enjoy','memory','social','pills','conclusion','cited'];
+  var ids = ['top','intro','enjoy','memory','social','culture','health','pills','conclusion','cited'];
   var links = Array.prototype.slice.call(document.querySelectorAll('#dots a'));
   var so = new IntersectionObserver(function (es) {
     es.forEach(function (e) {

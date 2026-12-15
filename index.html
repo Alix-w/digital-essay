@@ -60,11 +60,11 @@
   /* layout: sticky photo + scrolling text */
   .chap, .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
   .media { position: sticky; top: 0; height: 100vh; overflow: hidden; align-self: start; background: var(--bg2); }
-  .media img {
+  .media img, .media video {
     width: 100%; height: 100%; object-fit: cover; display: block;
     transform: scale(1.08); transition: transform 1.6s cubic-bezier(.2,.7,.2,1);
   }
-  .media.in img, html:not(.js) .media img { transform: scale(1); }
+  .media.in img, .media.in video, html:not(.js) .media img, html:not(.js) .media video { transform: scale(1); }
   .flip .media { order: 2; }
 
   /* image source, shown in parentheses at the bottom of the photo */
@@ -133,7 +133,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .media img { transform: none; transition: none; }
+    .media img, .media video { transform: none; transition: none; }
     .js .rv { opacity: 1; transform: none; transition: none; }
     .hint { animation: none; }
   }
@@ -163,8 +163,8 @@
     <div class="hint rv">Scroll ↓</div>
   </div>
   <figure class="media" style="margin:0">
-    <img src="images/01.jpg" alt="A woman in pajamas holding a pill in her palm beside a bread roll, a glass and a cup on a wooden table">
-    <figcaption class="src">(<a href="https://www.mountelizabeth.com.sg/zh/health-plus/article/why-medicines-before-after-food" target="_blank" rel="noopener">https://www.mountelizabeth.com.sg/zh/health-plus/article/why-medicines-before-after-food</a>)</figcaption>
+    <img src="images/01.jpg" alt="A bowl of fish oil capsules and supplements beside amber bottles, a glass of water and blueberries on a white table">
+    <figcaption class="src">(<a href="https://kr.pinterest.com/pin/4603171502368523584/" target="_blank" rel="noopener">https://kr.pinterest.com/pin/4603171502368523584/</a>)</figcaption>
   </figure>
 </header>
 
@@ -172,8 +172,8 @@
 
 <section class="chap" id="intro">
   <figure class="media" style="margin:0">
-    <img loading="lazy" src="images/02.jpg" alt="A hand pouring protein powder into a bowl, with two tubs of protein powder, eggs, salmon, broccoli and almonds behind it">
-    <figcaption class="src">(<a href="https://nutrigo.hk/protein-powder-guide-hk/" rel="noopener">https://nutrigo.hk/protein-powder-guide-hk/</a>)</figcaption>
+    <img loading="lazy" src="images/02.jpg" alt="A hand pouring a scoop of protein powder into a blender filled with fruit, with a pineapple beside it">
+    <figcaption class="src">(<a href="https://kr.pinterest.com/pin/409053578664931057/" target="_blank" rel="noopener">https://kr.pinterest.com/pin/409053578664931057/</a>)</figcaption>
   </figure>
   <div class="copy">
     <span class="num rv">01</span>
@@ -183,7 +183,10 @@
 </section>
 
 <section class="chap flip" id="enjoy">
-  <figure class="media" style="margin:0"><img loading="lazy" src="images/03.jpg" alt="A hand holding an ice cream cone with two scoops in a living room"></figure>
+  <figure class="media" style="margin:0">
+    <img loading="lazy" src="images/03.jpg" alt="A hand holding an ice cream cone with two scoops against a white background">
+    <figcaption class="src">(<a href="https://kr.pinterest.com/pin/431782683005561496/" target="_blank" rel="noopener">https://kr.pinterest.com/pin/431782683005561496/</a>)</figcaption>
+  </figure>
   <div class="copy">
     <span class="num rv">02</span>
     <h2 class="rv"><span class="hl">Eating Is a Way to Enjoy Life</span></h2>
@@ -192,7 +195,10 @@
 </section>
 
 <section class="chap" id="memory">
-  <figure class="media" style="margin:0"><img loading="lazy" src="images/04.jpg" alt="A plate of scallion oil noodles"></figure>
+  <figure class="media" style="margin:0">
+    <img loading="lazy" src="images/04.jpg" alt="A plate of scallion oil noodles">
+    <figcaption class="src">(Shiru Sun)</figcaption>
+  </figure>
   <div class="copy">
     <span class="num rv">03</span>
     <h2 class="rv"><span class="hl">Food Holds Our Memories</span></h2>
@@ -202,8 +208,8 @@
 
 <section class="chap flip" id="social">
   <figure class="media" style="margin:0">
-    <img loading="lazy" src="images/05.jpg" alt="A family of four standing together in a kitchen, one holding a bowl of food toward the camera">
-    <figcaption class="src">(<a href="https://foodchannels-catering.com/blogs/cny-catering-1/cny-family-reunion-dinner" target="_blank" rel="noopener">https://foodchannels-catering.com/blogs/cny-catering-1/cny-family-reunion-dinner</a>)</figcaption>
+    <img loading="lazy" src="images/05.jpg" alt="Hands with chopsticks sharing a festive table of colorful dishes on a red tablecloth">
+    <figcaption class="src">(<a href="https://kr.pinterest.com/pin/946318940463311136/" target="_blank" rel="noopener">https://kr.pinterest.com/pin/946318940463311136/</a>)</figcaption>
   </figure>
   <div class="copy">
     <span class="num rv">04</span>
@@ -214,8 +220,10 @@
 
 <section class="chap" id="culture">
   <figure class="media" style="margin:0">
-    <img loading="lazy" src="images/06.jpg" alt="Steamed buns in a bamboo steamer and a plate of boiled dumplings with dipping sauce">
-    <figcaption class="src">(<a href="https://www.myguidetrip.com/zh/travel-guide/chinese-dumplings-regional-guide/" target="_blank" rel="noopener">https://www.myguidetrip.com/zh/travel-guide/chinese-dumplings-regional-guide/</a>)</figcaption>
+    <video autoplay muted loop playsinline preload="metadata" poster="images/culture-poster.jpg" aria-label="Pan-fried dumplings tumbling through the air against a dark background">
+      <source src="videos/culture.mp4" type="video/mp4">
+    </video>
+    <figcaption class="src">(<a href="https://kr.pinterest.com/pin/1138284874582923158/" target="_blank" rel="noopener">https://kr.pinterest.com/pin/1138284874582923158/</a>)</figcaption>
   </figure>
   <div class="copy">
     <span class="num rv">05</span>
@@ -226,8 +234,8 @@
 
 <section class="chap flip" id="health">
   <figure class="media" style="margin:0">
-    <img loading="lazy" src="images/07.jpg" alt="Colorful fresh vegetables, fruit, grains and spices laid out together, including carrots, grapefruit, broccoli and oats">
-    <figcaption class="src">(<a href="https://askthescientists.com/zh-hant/diet-vs-lifestyle/" target="_blank" rel="noopener">https://askthescientists.com/zh-hant/diet-vs-lifestyle/</a>)</figcaption>
+    <img loading="lazy" src="images/06.jpg" alt="Salmon, blueberries, spinach, ginger, cherries, walnuts and spices arranged on a marble surface">
+    <figcaption class="src">(<a href="https://kr.pinterest.com/pin/677651075224606153/" target="_blank" rel="noopener">https://kr.pinterest.com/pin/677651075224606153/</a>)</figcaption>
   </figure>
   <div class="copy">
     <span class="num rv">06</span>
@@ -238,8 +246,8 @@
 
 <section class="chap" id="pills">
   <figure class="media" style="margin:0">
-    <img loading="lazy" src="images/08.jpg" alt="Golden fish oil capsules in and around a wooden spoon">
-    <figcaption class="src">(<a href="https://whatsupusana.com/2017/02/how-to-choose-fish-oil-chinese/" target="_blank" rel="noopener">https://whatsupusana.com/2017/02/how-to-choose-fish-oil-chinese/</a>)</figcaption>
+    <img loading="lazy" src="images/07.jpg" alt="A close-up of golden fish oil capsules piled on a warm beige background">
+    <figcaption class="src">(<a href="https://kr.pinterest.com/pin/673780794255368699/" target="_blank" rel="noopener">https://kr.pinterest.com/pin/673780794255368699/</a>)</figcaption>
   </figure>
   <div class="copy">
     <span class="num rv">07</span>
@@ -250,8 +258,8 @@
 
 <section class="chap flip" id="conclusion">
   <figure class="media" style="margin:0">
-    <img loading="lazy" src="images/09.jpg" alt="A small white pot of oatmeal with a mint leaf, beside a jar of honey and a wooden spoon">
-    <figcaption class="src">(<a href="https://health.baidu.com/m/detail/ar_9412820132244879672" target="_blank" rel="noopener">https://health.baidu.com/m/detail/ar_9412820132244879672</a>)</figcaption>
+    <img loading="lazy" src="images/08.jpg" alt="A marble table with protein powder, a shaker bottle, boiled eggs, oats, almonds and yogurt">
+    <figcaption class="src">(<a href="https://kr.pinterest.com/pin/1132444268841012412/" target="_blank" rel="noopener">https://kr.pinterest.com/pin/1132444268841012412/</a>)</figcaption>
   </figure>
   <div class="copy">
     <span class="num rv">08</span>
@@ -297,6 +305,16 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll('.rv, .media').forEach(function (el) { io.observe(el); });
+
+  // video: play only while on screen; stay still if the reader prefers reduced motion
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vo = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting && !still) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.media video').forEach(function (v) { vo.observe(v); });
 
   // active dot
   var ids = ['top','intro','enjoy','memory','social','culture','health','pills','conclusion','cited'];
